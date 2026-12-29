@@ -1,0 +1,8 @@
+[Unit]
+Description=GepaGemaOS OTA commit (promote healthy trial slot)
+After=gepama-healthy.target
+
+[Service]
+Type=oneshot
+ExecStart=/opt/gepama/gepama-ota-commit.sh
+RemainAfterExit=yes

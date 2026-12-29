@@ -1,0 +1,7 @@
+# GepaGemaOS wpa_supplicant template — original work for GepaGemaOS.
+# Real network blocks are written by first-boot/web UI into
+# /etc/gepama/wpa_supplicant.conf (chmod 600), never shipped with
+# credentials. This template only sets global options.
+ctrl_interface=/run/gepama/wpa_supplicant
+update_config=0
+country={{AP_COUNTRY}}

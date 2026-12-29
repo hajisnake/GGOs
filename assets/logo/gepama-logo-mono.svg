@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 512"><g transform="translate(0,0)"><rect width="512" height="512" rx="96" fill="#0B0F19"/>
+<!-- GepaGemaOS original mark: faceted gem whose cut forms a G. Hand-coded for GepaGemaOS (Gemini+Muse). -->
+<polygon points="256,52 420,170 356,420 156,420 92,170" fill="#FFFFFF"/>
+<polygon points="256,52 420,170 256,238 92,170" fill="#FFFFFF"/>
+<polygon points="92,170 256,238 156,420" fill="#CCCCCC" opacity="0.85"/>
+<polygon points="420,170 356,420 256,238" fill="#CCCCCC" opacity="0.55"/>
+<path d="M256 238 L356 420 L156 420 Z" fill="#FFFFFF" opacity="0.35"/>
+<!-- G cut -->
+<path d="M330 252 a82 82 0 1 0 34 66" fill="none" stroke="#0B0F19" stroke-width="34" stroke-linecap="round"/>
+<rect x="282" y="300" width="96" height="34" rx="17" fill="#0B0F19"/>
+</g>
+<text x="540" y="272" font-family="DejaVu Sans,Arial,sans-serif" font-size="118" font-weight="700" fill="#FFFFFF">gepama<tspan fill="#FFFFFF">OS</tspan></text>

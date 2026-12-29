@@ -1,0 +1,20 @@
+[Unit]
+Description=GepaGemaOS media player (mpv on DRM, H.264 hardware decode)
+After=gepama-core.service
+# Stopped cleanly by gepama-power.sh before vehicle shutdown.
+
+[Service]
+Type=simple
+User=gepama
+SupplementaryGroups=video render audio input
+Environment=MEDIA_TARGET=/data/media
+ExecStart=/opt/gepama/gepama-media.sh ${MEDIA_TARGET}
+Restart=no
+RuntimeDirectory=gepama
+
+MemoryMax=220M
+MemoryHigh=192M
+OOMScoreAdjust=500
+
+[Install]
+WantedBy=multi-user.target

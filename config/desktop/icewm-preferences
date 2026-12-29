@@ -1,0 +1,12 @@
+# GepaGemaOS IceWM preferences — original retro theme settings.
+Theme="gepamaXP/default.theme"
+TaskBarShowClock=1
+TaskBarShowWorkspaces=0
+TaskBarShowWindows=1
+TaskBarAutoHide=0
+TaskBarAtTop=0
+ClockFormat="%H:%M"
+DesktopBackgroundColor="#3A6EA5"
+DesktopBackgroundImage="/opt/gepama/assets/desktop/gepama-wallpaper-1920x1080.png"
+ShowMenuButtonIcon=1
+MenuButtonText="gepama"

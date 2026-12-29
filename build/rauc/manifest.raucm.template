@@ -1,0 +1,7 @@
+# GepaGemaOS RAUC bundle manifest template — original work for GepaGemaOS.
+[update]
+compatible=gepama-pi3bplus
+version={{VERSION}}
+
+[image.rootfs]
+filename=rootfs.squashfs

@@ -1,0 +1,3 @@
+# GepaGemaOS microphone hotplug — spec by Gemini, original for GepaGemaOS.
+# Event-driven mic detection, no polling.
+SUBSYSTEM=="sound", ACTION=="add", TAG+="systemd", ENV{SYSTEMD_WANTS}+="gepama-voice-detect.service"

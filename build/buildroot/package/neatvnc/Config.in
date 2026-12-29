@@ -1,0 +1,9 @@
+config BR2_PACKAGE_NEATVNC
+	bool "neatvnc"
+	select BR2_PACKAGE_AML
+	help
+	  Neat VNC server library (wayvnc dependency).
+	depends on BR2_PACKAGE_GNUTLS
+	depends on BR2_PACKAGE_PIXMAN
+	depends on BR2_PACKAGE_LIBDRM
+	depends on BR2_PACKAGE_LIBXKBCOMMON

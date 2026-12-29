@@ -1,0 +1,26 @@
+[Unit]
+Description=GepaGemaOS vehicle power manager (ignition sense, safe shutdown)
+After=gepama-core.service
+# Only runs when vehicle mode has been explicitly enabled.
+ConditionPathExists=/etc/gepama/vehicle-enabled
+
+[Service]
+Type=simple
+# Root: GPIO access via libgpiod and systemctl poweroff. The script
+# is small, exits immediately when vehicle mode is off, and holds
+# the GPIO26 latch until sync+poweroff complete.
+User=root
+ExecStart=/opt/gepama/gepama-power.sh --config /etc/gepama/gepama.conf
+Restart=always
+RestartSec=2
+OOMScoreAdjust=-900
+Nice=-5
+RuntimeDirectory=gepama
+PrivateTmp=true
+ProtectHome=true
+
+MemoryMax=16M
+MemoryHigh=24M
+
+[Install]
+WantedBy=multi-user.target

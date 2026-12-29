@@ -1,0 +1,2 @@
+gepama -1 gepama -1 =gepama /var/lib/gepama /bin/sh video,render,input,audio - GepaGemaOS service
+gepa 1000 gepa 1000 * /home/gepa /bin/bash video,render,input,audio - GepaGemaOS user

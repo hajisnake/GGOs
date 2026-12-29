@@ -1,0 +1,26 @@
+[Unit]
+Description=GepaGemaOS BLE control daemon (phone companion app)
+After=bluetooth.service gepama-core.service
+Wants=bluetooth.service gepama-core.service
+ConditionPathExists=/etc/gepama/ble-enabled
+
+[Service]
+Type=simple
+User=gepama
+SupplementaryGroups=bluetooth
+ExecStart=/usr/bin/python3 /opt/gepama/gepama_ble.py --config /etc/gepama/gepama.conf
+Restart=on-failure
+RestartSec=5
+RuntimeDirectory=gepama
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/run/gepama /var/lib/gepama
+
+MemoryMax=48M
+MemoryHigh=32M
+OOMScoreAdjust=-200
+
+[Install]
+WantedBy=multi-user.target

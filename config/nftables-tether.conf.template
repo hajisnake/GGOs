@@ -1,0 +1,26 @@
+#!/usr/sbin/nft -f
+# GepaGemaOS tether NAT tables — spec by Gemini, original for GepaGemaOS.
+# gepama-net.sh loads this file, then adds masquerade/forward rules
+# for the current upstream, so upstream changes never restart the AP.
+table ip gepama_nat {
+    chain postrouting {
+        type nat hook postrouting priority srcnat; policy accept;
+    }
+}
+table inet gepama_filter {
+    chain forward {
+        type filter hook forward priority filter; policy drop;
+    }
+}
+table inet gepa_admin {
+    chain input {
+        type filter hook input priority filter; policy drop;
+        iifname "lo" accept
+        ct state related,established accept
+        iifname "wlan0" udp dport { 53, 67 } accept
+        iifname "wlan0" tcp dport 53 accept
+        iifname { "tailscale0", "wlan0" } tcp dport { 22, 5900, 8080 } accept
+        iifname { "eth0", "usb0", "wwan0" } tcp dport { 22, 5900, 8080 } drop
+        tcp dport 22 ct state new limit rate over 5/minute burst 5 packets drop
+    }
+}

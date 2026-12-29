@@ -1,0 +1,10 @@
+[Unit]
+Description=GepaGemaOS memory manager (zram + tier-2 swap pressure valve)
+After=local-fs.target
+
+[Service]
+Type=oneshot
+ExecStart=/opt/gepama/gepama-mem.sh apply
+MemoryMax=32M
+MemoryHigh=24M
+OOMScoreAdjust=-500

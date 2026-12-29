@@ -1,0 +1,27 @@
+[Unit]
+After=gepama-splash.service
+Conflicts=gepama-splash.service
+Description=GepaGemaOS kiosk display (cage + lightweight browser)
+After=gepama-core.service systemd-logind.service
+Wants=gepama-core.service
+
+[Service]
+ExecStartPre=-/opt/gepama/gepama-splash-progress.sh quit
+Type=simple
+User=gepama
+SupplementaryGroups=video render input seat
+Environment=XDG_RUNTIME_DIR=/run/gepama-kiosk
+RuntimeDirectory=gepama-kiosk
+StateDirectory=gepama
+ExecStart=/opt/gepama/gepama-kiosk.sh
+# Launcher exits 0 when there is no HDMI / no compositor+browser,
+# so headless boots stay clean instead of restart-looping.
+Restart=on-failure
+RestartSec=5
+
+MemoryMax=220M
+MemoryHigh=192M
+OOMScoreAdjust=300
+
+[Install]
+WantedBy=multi-user.target

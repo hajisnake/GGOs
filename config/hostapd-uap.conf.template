@@ -1,0 +1,23 @@
+# GepaGemaOS hostapd uap0 (sta_ap) template — original work for GepaGemaOS (Gemini + Muse).
+# Rendered by gepama-net.sh from /etc/gepama/gepama.conf into RAM
+# (/run/gepama/net/hostapd.conf, mode 600). Never edit the rendered file.
+interface=uap0
+driver=nl80211
+ssid={{AP_SSID}}
+country_code={{AP_COUNTRY}}
+# 2.4GHz default (hw_mode=g): best range/compatibility on Pi 3.
+# 5GHz (hw_mode=a) AP channels are heavily restricted by regulation
+# and DFS; only use where legal for AP operation.
+hw_mode={{AP_HW_MODE}}
+channel={{AP_CHANNEL}}
+ieee80211n=1
+wmm_enabled=1
+max_num_sta={{AP_MAX_CLIENTS}}
+auth_algs=1
+ignore_broadcast_ssid=0
+#GEPAMA_WPA_BEGIN
+wpa=2
+wpa_passphrase={{AP_PASSWORD}}
+wpa_key_mgmt=WPA-PSK
+rsn_pairwise=CCMP
+#GEPAMA_WPA_END

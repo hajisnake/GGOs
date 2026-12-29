@@ -1,0 +1,12 @@
+# GepaGemaOS A/B update flow (single boot partition layout):
+#   p1 GEPAMA_BOOT 128MB FAT32 | p2 GEPAMA_SYS_A 768MB SquashFS
+#   p3 GEPAMA_SYS_B 768MB SquashFS | p4 GEPAMA_DATA ext4
+# OTA writes the inactive slot, installs tryboot.txt pointing at
+# that slot's cmdline, and reboots once with: reboot "0 tryboot"
+# Firmware then uses tryboot.txt for exactly one boot. If
+# gepama-healthy.target is not reached within 60 seconds,
+# gepama-rollback reboots normally and firmware returns to
+# config.txt + cmdline.txt (previous known-good slot).
+# On success gepama-ota-commit.service promotes the trial cmdline
+# to cmdline.txt, making the new slot permanent.
+# This file is documentation only; no autoboot.txt is used.

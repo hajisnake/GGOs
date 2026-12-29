@@ -1,0 +1,9 @@
+prog "Media" /opt/gepama/assets/desktop/icon-media.png gepama-media.sh
+prog "Berkas" /opt/gepama/assets/desktop/icon-files.png foot -e mc
+prog "Terminal" /opt/gepama/assets/desktop/icon-terminal.png xterm
+prog "Browser" /opt/gepama/assets/desktop/icon-browser.png gepama-browser.sh
+prog "Pengaturan GepaGemaOS" /opt/gepama/assets/desktop/icon-settings.png gepama-browser.sh http://127.0.0.1:8080/
+prog "Suara (mic)" /opt/gepama/assets/desktop/icon-voice.png gepama-voice.sh record-once
+prog "WiFi Tether" /opt/gepama/assets/desktop/icon-tether.png gepama-net.sh ap_router
+separator
+prog "Muat ulang desktop" /opt/gepama/assets/desktop/icon-gepama.png icewm --restart

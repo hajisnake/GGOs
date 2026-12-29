@@ -1,0 +1,11 @@
+# GepaGemaOS fstab — original layout for GepaGemaOS (Gemini partition spec).
+# Root is SquashFS read-only, mounted by kernel cmdline root=.
+# p1 GEPAMA_BOOT 128MB FAT32 | p2 GEPAMA_SYS_A 768MB SquashFS zstd ro
+# p3 GEPAMA_SYS_B 768MB SquashFS ro | p4 GEPAMA_DATA ext4 (expands)
+PARTLABEL=GEPAMA_BOOT  /boot           vfat  ro,noatime                    0 2
+PARTLABEL=GEPAMA_DATA  /data           ext4  noatime,commit=60,nofail             0 2
+/data/config          /etc/gepama      none  bind                          0 0
+/data/state           /var/lib/gepama  none  bind                          0 0
+tmpfs                 /tmp            tmpfs size=48m,noatime,nodev,nosuid 0 0
+tmpfs                 /run            tmpfs size=48m,noatime,nodev,nosuid,mode=755 0 0
+tmpfs                 /var/log        tmpfs size=48m,noatime,nodev,nosuid 0 0

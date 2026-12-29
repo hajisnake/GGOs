@@ -1,0 +1,19 @@
+[Unit]
+Description=GepaGemaOS remote desktop (wayvnc, desktop mode only)
+After=gepama-desktop.service
+Requires=gepama-desktop.service
+ConditionPathExists=/usr/bin/wayvnc
+ConditionPathExists=/data/config/wayvnc.conf
+
+[Service]
+Type=simple
+User=gepama
+SupplementaryGroups=video render input
+Environment=XDG_RUNTIME_DIR=/run/gepama-desktop
+ExecStart=/usr/bin/wayvnc -C /data/config/wayvnc.conf 0.0.0.0 5900
+Restart=on-failure
+RestartSec=5
+MemoryMax=96M
+
+[Install]
+WantedBy=multi-user.target

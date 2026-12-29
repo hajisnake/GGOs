@@ -1,0 +1,58 @@
+# GepaGemaOS boot configuration — original work for GepaGemaOS (Gemini + Muse).
+# Written by us for Pi 3 Model B+; firmware binaries themselves
+# (start.elf, fixup.dat, bootcode.bin, kernel8.img, *.dtb) are
+# licensed ingredients supplied at image build time, see README.
+
+arm_64bit=1
+kernel=kernel8.img
+gpu_mem=64
+disable_overscan=1
+disable_splash=1
+
+# Display: KMS driver, 128MB CMA for cage/mpv buffers.
+dtoverlay=vc4-kms-v3d,cma-128
+max_framebuffers=2
+
+# I2C at 400kHz (sensors, RTC, INA219 power monitor).
+dtparam=i2c_arm=on,i2c_arm_baudrate=400000
+# 1-Wire temperature sensors on GPIO4.
+dtoverlay=w1-gpio,gpiopin=4
+# Hardware watchdog: reboot if userspace hangs.
+dtparam=watchdog=on
+
+# Bluetooth + GPS UART arrangement (Gemini design):
+#   Bluetooth moves to the mini-UART (ttyS0) for OBD/A2DP,
+#   freeing the PL011 (ttyAMA0) on GPIO14/15 for a GPS module.
+#   core_freq is pinned because the mini-UART baud rate follows it.
+# Trade-off: mini-UART is less capable (no parity/flow control
+# niceties, baud tied to core clock) — fine for Bluetooth HCI here,
+# not ideal for high-speed serial. Bluetooth is NOT disabled:
+# OBD and audio need it. Per-mode profiles stop/start gpsd and
+# bluetoothd from systemd without reboot (gepama-profile.sh).
+enable_uart=1
+dtoverlay=miniuart-bt
+core_freq=250
+
+# Vehicle power: ignition sense input, kernel power latch output.
+# GPIO17 = ignition via optocoupler, pull-down so off reads 0.
+gpio=17=ip,pd
+# GPIO26 latch is owned by the kernel gpio-poweroff driver: it drops
+# only after unmount/sync during poweroff. Userspace must never
+# drive GPIO26 (no gpioset 27=0 anywhere in GepaGemaOS).
+dtoverlay=gpio-poweroff,gpiopin=26,active_low=1
+
+# Audio: onboard 3.5mm/HDMI; I2S mic/amp overlays are per-build
+# options (INMP441 needs no overlay beyond i2s, ReSpeaker has its own).
+dtparam=audio=on
+dtparam=i2s=on
+
+# Camera (CSI) when fitted; harmless when absent.
+camera_auto_detect=1
+display_auto_detect=1
+
+[pi3]
+# Pi 3 B+ runs 1.4GHz stock; no overclock in a vehicle/kiosk image
+# where undervoltage and heat are the real enemies.
+arm_freq=1400
+
+[all]

@@ -1,0 +1,13 @@
+[Unit]
+Description=GepaGemaOS healthy marker (splash 100% + OTA slot commit gate)
+After=gepama-core.service gepama-net.service
+Wants=gepama-core.service
+
+[Service]
+Type=oneshot
+ExecStart=-/opt/gepama/gepama-splash-progress.sh healthy
+ExecStart=/opt/gepama/gepama-healthy-check.sh
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,96 @@
+# GepaGemaOS configuration — copy to /etc/gepama/gepama.conf
+# (in the firmware image /etc/gepama is bind-mounted from /data/config,
+# so settings survive A/B slot switches and OTA updates.)
+# Simple INI format, read by gepama-core / gepama-power / gepama-net /
+# gepama-voice / gepama-ble. No default passwords anywhere: set your own.
+
+[gepama]
+# auto = vehicle if vehicle_enabled, else tv if HDMI connected,
+#        else headless. Or fix one: tv vehicle kiosk headless recovery
+# Runtime override lives in /data/gepama/mode (plain text).
+mode = auto
+host = 0.0.0.0
+port = 8080
+# Set a token to require X-Gepama-Token header for POST /api/mode.
+# Empty = anyone on the LAN can change mode. Set one outside a bench.
+api_token =
+state_file = /var/lib/gepama/state.json
+mode_override_file = /data/gepama/mode
+health_file = /run/gepama/health.json
+power_status_file = /run/gepama/power.json
+kiosk_url = http://127.0.0.1:8080/
+recovery_flag_file = /data/gepama/recovery
+
+[services]
+# SSH (key-only) only in these modes. Default off in kiosk/vehicle/tv
+# so a public screen never exposes a login prompt.
+ssh_enabled_modes = headless,recovery
+
+[network]
+# client | ap (setup + captive portal) | tether (share upstream) |
+# repeater (experimental STA+AP, single radio) | off
+net_mode = client
+ap_iface = wlan0
+# Empty SSID = GepaGemaOS-XXXX from the WiFi MAC tail.
+ap_ssid =
+# Required (>= 8 chars) for tether. Set from web UI / BLE app / here.
+ap_password =
+ap_ip = 192.168.4.1
+ap_band = 2.4
+ap_channel = 6
+ap_max_clients = 10
+ap_country = ID
+# auto = default-route interface (Ethernet / USB 4G modem / phone
+# USB tether RNDIS / Bluetooth PAN). Or pin e.g. eth0, usb0, bnep0.
+tether_upstream = auto
+net_status_file = /run/gepama/net.json
+dnsmasq_leases_file = /run/gepama/dnsmasq.leases
+
+[vehicle]
+# Default OFF. Enable only with vehicle power hardware fitted:
+# 9-36V automotive buck converter -> 5.1V/3A, ignition sense via
+# optocoupler into GPIO17 (never 12V direct to GPIO), power latch
+# on GPIO26 held until sync+poweroff complete.
+vehicle_enabled = false
+ignition_gpio = 17
+latch_gpio = 26
+# Optional handbrake switch GPIO: positive "parked" signal that
+# unlocks video in vehicle mode. Empty = video stays locked.
+handbrake_gpio =
+# Debounce anti-starter 4s is built into gepama-power.sh.
+# Latch: seconds ignition must stay off before clean shutdown (15-20).
+shutdown_delay_seconds = 18
+# Keep true on the bench; set false only in the vehicle.
+power_dry_run = true
+
+[voice]
+# Pi 3 B+ has no built-in mic: USB mic/webcam or I2S (INMP441/ReSpeaker).
+voice_enabled = false
+mic_device = auto
+speaker_device = auto
+# Push-to-talk is the safe default; wake word (openWakeWord, local)
+# is optional. Mute switch GPIO wins over everything when set.
+wake_word_enabled = false
+mute_gpio =
+# cloud = default when online (fast, no RAM pressure next to mpv/cage)
+# vosk = small Indonesian offline model (~120-180MB RAM), limited commands
+# whisper = whisper.cpp tiny/base, slow on Pi 3, not with wake word + media
+stt_engine = cloud
+# piper (preferred) | espeak-ng (fallback)
+tts_engine = piper
+tts_voice =
+# muse-cli (proven on Mangden's Pi) | endpoint (user-configured AI URL)
+# Never a Gemini cookie: Gemini collaboration is browser-only.
+ai_backend = muse-cli
+ai_endpoint =
+voice_status_file = /run/gepama/voice.json
+
+[ble]
+# Phone control over custom BLE GATT. No default PIN: set one here
+# before enabling; no control is accepted without PIN auth, and
+# dangerous commands need in-app confirmation on top of bonding.
+ble_enabled = false
+ble_pin =
+ble_status_file = /run/gepama/ble.json
+# Pairing only during a 60s setup window (button/web UI), passkey entry.
+ble_pairing_window_seconds = 60

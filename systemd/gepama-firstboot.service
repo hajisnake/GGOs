@@ -1,0 +1,12 @@
+[Unit]
+Description=GepaGemaOS first-boot provisioning (unique secrets)
+Before=gepama-core.service gepama-net.service
+After=data.mount etc-gepama.mount
+
+[Service]
+Type=oneshot
+ExecStart=/opt/gepama/gepama-firstboot.sh
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

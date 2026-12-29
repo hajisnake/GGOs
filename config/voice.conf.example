@@ -1,0 +1,20 @@
+# GepaGemaOS voice config — spec by Gemini, original for GepaGemaOS.
+# Copy to /data/config/voice.conf (bind-mounted to /etc/gepama).
+# Plain key=value. Credentials go in /data/config/voice-credentials
+# chmod 600, never cookies.
+capture_device=default
+playback_device=default
+ptt_gpio=22
+led_gpio=23
+mute_gpio=24
+max_record_sec=10
+# Allowlisted executables only, no shell strings (see gepama-voice.sh).
+# Cloud STT default online; offline Vosk small Indonesian 120-180MB.
+# Example: stt_cmd=gepama-stt-cloud
+# Example offline: stt_cmd=vosk-transcriber -m /data/models/vosk-id
+stt_cmd=
+# Example: tts_cmd=piper --model /data/models/id-voice.onnx
+# Fallback: tts_cmd=espeak-ng -v id
+tts_cmd=
+
+silence_threshold=1%

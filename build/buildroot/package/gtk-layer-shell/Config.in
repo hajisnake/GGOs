@@ -1,0 +1,7 @@
+config BR2_PACKAGE_GTK_LAYER_SHELL
+	bool "gtk-layer-shell"
+	depends on BR2_PACKAGE_LIBGTK3
+	help
+	  GTK layer-shell library (sfwbar dependency).
+	depends on BR2_PACKAGE_WAYLAND
+	depends on BR2_PACKAGE_WAYLAND_PROTOCOLS

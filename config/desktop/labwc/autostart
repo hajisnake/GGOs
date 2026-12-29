@@ -1,0 +1,2 @@
+swaybg -i /opt/gepama/assets/desktop/wallpaper-gepama.png -m fill &
+sfwbar -f /etc/gepama/desktop/sfwbar/sfwbar.config -s /etc/gepama/desktop/sfwbar/style.css &

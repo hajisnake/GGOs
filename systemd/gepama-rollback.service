@@ -1,0 +1,7 @@
+[Unit]
+Description=GepaGemaOS OTA rollback watchdog (60s healthy deadline)
+After=multi-user.target
+
+[Service]
+Type=oneshot
+ExecStart=/opt/gepama/gepama-rollback.sh

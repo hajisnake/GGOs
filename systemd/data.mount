@@ -1,0 +1,12 @@
+[Unit]
+Description=GepaGemaOS data partition
+Before=local-fs.target
+
+[Mount]
+What=/dev/disk/by-partlabel/GEPAMA_DATA
+Where=/data
+Type=ext4
+Options=noatime,commit=60,nofail
+
+[Install]
+WantedBy=local-fs.target

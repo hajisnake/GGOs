@@ -1,0 +1,9 @@
+build/work/
+dist/*.img
+dist/*.img.xz
+__pycache__/
+*.pyc
+*.key
+ai_api.key
+gepa-password.hash
+wayvnc-password.txt

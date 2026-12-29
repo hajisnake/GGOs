@@ -1,0 +1,18 @@
+# GepaGemaOS dnsmasq template (tether mode) — original work for GepaGemaOS.
+# DHCP + DNS forwarding for tether clients. Captive portal OFF here.
+interface=uap0
+bind-interfaces
+listen-address={{AP_IP}}
+dhcp-range=192.168.4.10,192.168.4.30,255.255.255.0,12h
+dhcp-option=option:router,{{AP_IP}}
+dhcp-option=option:dns-server,{{AP_IP}}
+dhcp-leasefile=/run/gepama/dnsmasq.leases
+domain=gepagema.local
+local=/gepagema.local/
+expand-hosts
+no-resolv
+server=1.1.1.1
+server=8.8.8.8
+cache-size=512
+log-queries=no
+log-dhcp=no

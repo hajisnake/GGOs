@@ -1,0 +1,24 @@
+[Unit]
+Description=GepaGemaOS desktop mode (labwc+sfwbar retro, original XP-inspired theme)
+After=gepama-splash.service gepama-core.service systemd-logind.service
+Conflicts=gepama-splash.service gepama-kiosk.service gepama-display.service
+Wants=gepama-core.service
+ConditionPathExists=/usr/bin/labwc
+
+[Service]
+Type=simple
+User=gepama
+SupplementaryGroups=video render input seat audio
+Environment=XDG_RUNTIME_DIR=/run/gepama-desktop
+Environment=HOME=/var/lib/gepama
+RuntimeDirectory=gepama-desktop
+ExecStartPre=-/opt/gepama/gepama-splash-progress.sh quit
+ExecStart=/opt/gepama/gepama-desktop.sh
+Restart=on-failure
+RestartSec=5
+MemoryMax=320M
+MemoryHigh=256M
+OOMScoreAdjust=300
+
+[Install]
+WantedBy=multi-user.target

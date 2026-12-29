@@ -1,0 +1,3 @@
+<?xml version="1.0"?><labwc_config><theme><name>gepama</name></theme>
+<keyboard><keybind key="W-d"><action name="ShowMenu" menu="root-menu"/></keybind>
+<keybind key="C-A-t"><action name="Execute" command="foot"/></keybind><keybind key="W-space"><action name="Execute" command="netsurf http://127.0.0.1:8080/"/></keybind></keyboard></labwc_config>

@@ -1,0 +1,3 @@
+prog "Browser" /opt/gepama/assets/desktop/icon-browser.png gepama-browser.sh
+prog "Berkas" /opt/gepama/assets/desktop/icon-files.png foot -e mc
+prog "Terminal" /opt/gepama/assets/desktop/icon-terminal.png xterm

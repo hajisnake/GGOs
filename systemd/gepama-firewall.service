@@ -1,0 +1,14 @@
+[Unit]
+Description=GepaGemaOS firewall (policy drop, admin local/tailscale only)
+DefaultDependencies=no
+Before=network-pre.target gepama-net.service dropbear.service
+Wants=network-pre.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/sbin/nft -f /opt/gepama/templates/nftables-tether.conf.template
+ExecStart=/usr/sbin/sysctl -w net.ipv4.conf.all.rp_filter=2
+RemainAfterExit=yes
+
+[Install]
+WantedBy=sysinit.target

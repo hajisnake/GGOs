@@ -1,0 +1,12 @@
+# GepaGemaOS Buildroot external tree — original package recipes for
+# labwc/scenefx/sfwbar (not in Buildroot 2025.02), rest are
+# licensed open-source ingredients selected by our defconfig.
+menu "GepaGemaOS desktop"
+source "$BR2_EXTERNAL_GEPAMA_PATH/package/scenefx/Config.in"
+source "$BR2_EXTERNAL_GEPAMA_PATH/package/labwc/Config.in"
+source "$BR2_EXTERNAL_GEPAMA_PATH/package/gtk-layer-shell/Config.in"
+source "$BR2_EXTERNAL_GEPAMA_PATH/package/sfwbar/Config.in"
+source "$BR2_EXTERNAL_GEPAMA_PATH/package/aml/Config.in"
+source "$BR2_EXTERNAL_GEPAMA_PATH/package/neatvnc/Config.in"
+source "$BR2_EXTERNAL_GEPAMA_PATH/package/wayvnc/Config.in"
+endmenu

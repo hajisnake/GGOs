@@ -1,0 +1,6 @@
+/* GepaGemaOS sfwbar theme — original XP-inspired (Gemini+Muse). No MS assets. */
+#panel { background: linear-gradient(to bottom, #3A7BFF, #245EDC, #1E50BA, #163E96); color: #FFFFFF; font-family: sans-serif; }
+#start_button { background: linear-gradient(to bottom, #64D14F, #3E9E2C, #2D7A1E); color: #FFFFFF; font-weight: bold; font-style: italic; border-radius: 0 12px 12px 0; padding: 0 18px; }
+.taskbar_item { background: #3F8CF3; color: #FFFFFF; border-radius: 4px; margin: 3px; padding: 0 10px; }
+.taskbar_item.focused { background: #1E50BA; }
+#clock { background: linear-gradient(to bottom, #19A2EB, #0F84D0); color: #FFFFFF; padding: 0 12px; }

@@ -1,0 +1,19 @@
+# gepamaXP — original GepaGemaOS IceWM theme, XP-inspired colours only.
+# No Microsoft assets. Blue taskbar/frames, green start button area
+# is drawn by IceWM from these colours.
+ThemeDescription="gepamaXP original retro"
+ColorActiveTitleBar="#0058E6"
+ColorActiveTitleBarText="#FFFFFF"
+ColorInactiveTitleBar="#7A96DF"
+ColorInactiveTitleBarText="#D6E4F7"
+ColorNormalTaskBar="#245EDB"
+ColorActiveTaskBarApp="#3C81F0"
+ColorNormalTaskBarApp="#3F8CF3"
+ColorTaskBarText="#FFFFFF"
+ColorClock="#FFFFFF"
+ColorMenu="#ECE9D8"
+ColorMenuText="#000000"
+ColorMenuHighlight="#316AC5"
+ColorMenuHighlightText="#FFFFFF"
+TitleBarHeight=28
+TaskBarHeight=36

@@ -1,0 +1,1 @@
+console=tty1 root=PARTLABEL=GEPAMA_SYS_A rootfstype=squashfs ro rootwait quiet loglevel=3 cfg80211.ieee80211_regdom=ID gepama.slot=a logo.nologo vt.global_cursor_default=0

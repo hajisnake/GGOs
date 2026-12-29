@@ -1,0 +1,41 @@
+/* GepaGemaOS companion PWA — original work for GepaGemaOS (Gemini + Muse). */
+* { box-sizing: border-box; }
+body {
+  font-family: system-ui, sans-serif; background: #101418; color: #e8eef2;
+  margin: 0; padding: 16px; max-width: 640px; margin-inline: auto;
+}
+h1 { margin: 0; font-size: 28px; }
+.sub { color: #9fb3c0; margin: 4px 0 16px; }
+.card {
+  background: #1a2129; border: 1px solid #2b3642; border-radius: 14px;
+  padding: 16px; margin-bottom: 14px;
+}
+.card h2 { font-size: 16px; margin: 0 0 12px; color: #8fd0ff; }
+.card.danger { border-color: #5a3a1c; }
+.hint { color: #9fb3c0; font-size: 13px; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; }
+button.big {
+  flex: 1 1 40%; min-height: 56px; font-size: 17px; border-radius: 12px;
+  background: #243140; color: #e8eef2; border: 1px solid #3a4c61;
+  cursor: pointer; margin: 4px 0;
+}
+button.big:active { background: #2f4157; }
+button.primary { background: #0f6fbf; border-color: #0f6fbf; }
+button.warn { background: #5a2d12; border-color: #a8641c; }
+button.active { outline: 3px solid #8fd0ff; }
+label { display: block; margin: 12px 0; font-size: 15px; }
+input[type="password"] {
+  width: 100%; padding: 14px; font-size: 17px; border-radius: 10px;
+  background: #101418; color: #e8eef2; border: 1px solid #3a4c61;
+  margin-top: 6px;
+}
+input[type="range"] { width: 100%; height: 40px; }
+.kv div { display: flex; justify-content: space-between; padding: 4px 0;
+  font-size: 15px; }
+.kv b { text-align: right; }
+#log {
+  background: #0b0e11; border: 1px solid #2b3642; border-radius: 12px;
+  padding: 12px; font-size: 12px; white-space: pre-wrap; word-break: break-all;
+  max-height: 220px; overflow: auto;
+}
+.gepama-credit{font-size:.9rem;color:#CBD5E1;text-align:center}

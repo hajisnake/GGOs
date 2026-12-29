@@ -1,0 +1,6 @@
+# GepaGemaOS earlyoom policy — original config for GepaGemaOS.
+# Kill non-critical media/browser first; protect core/power/net.
+# Install as /etc/default/earlyoom when earlyoom is used instead of
+# systemd-oomd. MemoryMax cgroups per service are the first line;
+# this is the last-resort pressure valve.
+EARLYOOM_ARGS="-m 5 -s 5 --avoid 'gepama-core|gepama-power|gepama-net|systemd|sshd' --prefer 'mpv|chromium|firefox|cog|cage'"

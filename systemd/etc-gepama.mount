@@ -1,0 +1,13 @@
+[Unit]
+Description=GepaGemaOS config bind mount (/data/config -> /etc/gepama)
+After=data.mount
+Requires=data.mount
+
+[Mount]
+What=/data/config
+Where=/etc/gepama
+Type=none
+Options=bind
+
+[Install]
+WantedBy=local-fs.target

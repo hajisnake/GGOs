@@ -1,0 +1,37 @@
+[
+ {
+  "name": "Media",
+  "icon": "icons-svg/media.svg",
+  "exec": "mpv"
+ },
+ {
+  "name": "Berkas",
+  "icon": "icons-svg/files.svg",
+  "exec": "foot -e mc"
+ },
+ {
+  "name": "Terminal",
+  "icon": "icons-svg/terminal.svg",
+  "exec": "foot"
+ },
+ {
+  "name": "NetSurf",
+  "icon": "icons-svg/browser.svg",
+  "exec": "netsurf"
+ },
+ {
+  "name": "Pengaturan",
+  "icon": "icons-svg/settings.svg",
+  "exec": "netsurf http://127.0.0.1:8080/"
+ },
+ {
+  "name": "Suara",
+  "icon": "icons-svg/voice.svg",
+  "exec": "/opt/gepama/gepama-voice.sh record-once"
+ },
+ {
+  "name": "Tether",
+  "icon": "icons-svg/tether.svg",
+  "exec": "/opt/gepama/gepama-net.sh ap_router"
+ }
+]

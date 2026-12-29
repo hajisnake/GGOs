@@ -1,0 +1,14 @@
+# GepaGemaOS labwc theme — original XP-inspired colours.
+window.active.title.bg.color: #245EDC
+window.active.label.text.color: #FFFFFF
+window.active.border.color: #1941A5
+window.active.button.unpressed.image.color: #FF6B5E
+window.inactive.title.bg.color: #7A96DF
+window.inactive.label.text.color: #D6E4F7
+window.inactive.border.color: #7A96DF
+menu.items.bg.color: #FFFFFF
+menu.items.text.color: #000000
+menu.items.active.bg.color: #316AC5
+menu.items.active.text.color: #FFFFFF
+window.label.text.justify: left
+window.titlebar.padding.height: 6

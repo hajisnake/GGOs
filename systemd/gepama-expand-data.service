@@ -1,0 +1,13 @@
+[Unit]
+Description=GepaGemaOS expand GEPAMA_DATA partition on first boot
+Before=local-fs.target
+DefaultDependencies=no
+After=systemd-remount-fs.service
+
+[Service]
+Type=oneshot
+ExecStart=/opt/gepama/gepama-expand-data.sh
+RemainAfterExit=yes
+
+[Install]
+WantedBy=local-fs.target

@@ -1,0 +1,22 @@
+[Unit]
+Description=GepaGemaOS display (cage kiosk; quits splash first)
+After=gepama-splash.service gepama-core.service
+Conflicts=gepama-splash.service
+Wants=gepama-core.service
+
+[Service]
+Type=simple
+User=gepama
+SupplementaryGroups=video render input seat
+Environment=XDG_RUNTIME_DIR=/run/gepama-kiosk
+RuntimeDirectory=gepama-kiosk
+ExecStartPre=-/opt/gepama/gepama-splash-progress.sh quit
+ExecStart=/opt/gepama/gepama-kiosk.sh
+Restart=on-failure
+RestartSec=5
+MemoryMax=220M
+MemoryHigh=192M
+OOMScoreAdjust=300
+
+[Install]
+WantedBy=multi-user.target

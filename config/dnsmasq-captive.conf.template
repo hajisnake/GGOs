@@ -1,0 +1,15 @@
+# GepaGemaOS dnsmasq template (setup AP / captive portal) — original work.
+# All DNS answers point at the Pi so phones open the setup page.
+# Used only in `gepama-net.sh ap` mode; tether mode disables this.
+interface={{AP_IFACE}}
+bind-interfaces
+listen-address={{AP_IP}}
+dhcp-range=192.168.4.10,192.168.4.30,255.255.255.0,1h
+dhcp-option=option:router,{{AP_IP}}
+dhcp-option=option:dns-server,{{AP_IP}}
+dhcp-leasefile=/run/gepama/dnsmasq.leases
+address=/#/{{AP_IP}}
+no-resolv
+cache-size=0
+log-queries=no
+log-dhcp=no

@@ -1,0 +1,8 @@
+[Unit]
+Description=GepaGemaOS healthy system reached
+# Spec (Gemini): Requires core + power + network-online. Power unit
+# is condition-gated on vehicle mode, so on non-vehicle builds it
+# is skipped rather than blocking the target.
+Requires=gepama-core.service network-online.target
+Wants=gepama-power.service
+After=gepama-core.service gepama-power.service network-online.target

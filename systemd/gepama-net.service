@@ -1,0 +1,22 @@
+[Unit]
+Description=GepaGemaOS network state machine (AP/tether/sta_ap/client)
+After=network-pre.target gepama-firstboot.service
+Before=network.target
+Wants=network-pre.target
+
+[Service]
+ExecStartPre=-/opt/gepama/gepama-splash-progress.sh net
+Type=simple
+User=root
+ExecStart=/opt/gepama/gepama-net.sh
+ExecStop=/opt/gepama/gepama-net.sh --once off
+Restart=on-failure
+RestartSec=5
+RuntimeDirectory=gepama
+
+MemoryMax=32M
+MemoryHigh=48M
+OOMScoreAdjust=-500
+
+[Install]
+WantedBy=multi-user.target

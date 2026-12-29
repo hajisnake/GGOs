@@ -1,0 +1,14 @@
+config BR2_PACKAGE_LABWC
+	bool "labwc"
+	depends on BR2_PACKAGE_WLROOTS
+	help
+	  Labwc Wayland compositor (GepaGemaOS desktop mode).
+	depends on BR2_PACKAGE_WAYLAND
+	depends on BR2_PACKAGE_LIBXKBCOMMON
+	depends on BR2_PACKAGE_LIBXML2
+	depends on BR2_PACKAGE_CAIRO
+	depends on BR2_PACKAGE_PANGO
+	depends on BR2_PACKAGE_LIBGLIB2
+	depends on BR2_PACKAGE_LIBINPUT
+	depends on BR2_PACKAGE_LIBDRM
+	depends on BR2_PACKAGE_MESA3D

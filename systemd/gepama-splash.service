@@ -1,0 +1,16 @@
+[Unit]
+Description=GepaGemaOS boot splash (psplash, original logo)
+DefaultDependencies=no
+After=systemd-udevd-kernel.socket local-fs.target
+Before=gepama-display.service gepama-kiosk.service gepama-desktop.service
+ConditionPathExists=/dev/fb0
+ConditionPathExists=/usr/bin/psplash
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/psplash -n
+ExecStop=-/opt/gepama/gepama-splash-progress.sh quit
+Restart=no
+
+[Install]
+WantedBy=sysinit.target

@@ -1,0 +1,10 @@
+config BR2_PACKAGE_SFWBAR
+	bool "sfwbar"
+	depends on BR2_PACKAGE_LIBGTK3
+	select BR2_PACKAGE_GTK_LAYER_SHELL
+	help
+	  Sfwbar Wayland taskbar (GepaGemaOS desktop mode).
+	depends on BR2_PACKAGE_WAYLAND
+	depends on BR2_PACKAGE_WAYLAND_PROTOCOLS
+	depends on BR2_PACKAGE_LIBXKBCOMMON
+	depends on BR2_PACKAGE_JSON_C

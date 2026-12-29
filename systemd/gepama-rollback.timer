@@ -1,0 +1,9 @@
+[Unit]
+Description=Run GepaGemaOS rollback check 60s after boot
+
+[Timer]
+OnBootSec=60s
+Unit=gepama-rollback.service
+
+[Install]
+WantedBy=timers.target

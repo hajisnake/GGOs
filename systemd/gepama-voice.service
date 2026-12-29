@@ -1,0 +1,30 @@
+[Unit]
+Description=GepaGemaOS voice module (push-to-talk / wake word)
+After=gepama-core.service sound.target
+Wants=gepama-core.service
+# Default inactive: only starts when voice is explicitly enabled.
+# The script also refuses to record when no mic is detected or the
+# physical mute switch is on.
+ConditionPathExists=/etc/gepama/voice-enabled
+
+[Service]
+ExecStopPost=-/usr/bin/gpioset gpiochip0 23=0
+Type=simple
+User=gepama
+SupplementaryGroups=audio gpio
+ExecStart=/opt/gepama/gepama-voice.sh status
+Restart=on-failure
+RestartSec=5
+RuntimeDirectory=gepama
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/run/gepama /var/lib/gepama
+
+MemoryMax=180M
+MemoryHigh=128M
+OOMScoreAdjust=200
+
+[Install]
+WantedBy=multi-user.target

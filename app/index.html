@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101418">
+<title>GepaGemaOS Control</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="favicon.png"></head>
+<body>
+<header>
+  <h1>GepaGemaOS</h1>
+  <p id="connState" class="sub">Belum terhubung</p>
+</header>
+
+<section class="card">
+  <h2>Koneksi Bluetooth</h2>
+  <p class="hint">BLE hanya untuk kontrol ringan. File besar, OTA, dan
+  pengaturan lengkap lewat WiFi / web UI di 192.168.4.1.</p>
+  <button id="btnConnect" class="big primary">Hubungkan ke GepaGemaOS</button>
+  <button id="btnDemo" class="big">Mode demo (tanpa perangkat)</button>
+  <label>PIN perangkat
+    <input id="pin" type="password" inputmode="numeric" autocomplete="off"
+           placeholder="PIN dari /etc/gepama/gepama.conf">
+  </label>
+  <button id="btnAuth" class="big">Masuk dengan PIN</button>
+</section>
+
+<section class="card">
+  <h2>Mode</h2>
+  <div class="row" id="modeRow">
+    <button data-mode="tv" class="big">TV</button>
+    <button data-mode="vehicle" class="big">Kendaraan</button>
+    <button data-mode="kiosk" class="big">Kiosk</button>
+    <button data-mode="desktop" class="big">Desktop</button>
+    <button data-mode="headless" class="big">Headless</button>
+  </div>
+  <p class="hint">Gunakan saat berhenti / parkir, bukan sambil mengemudi.</p>
+</section>
+
+<section class="card">
+  <h2>WiFi Tether</h2>
+  <div id="tetherInfo" class="kv"></div>
+  <div class="row">
+    <button id="btnTetherOn" class="big">Tether NYALA</button>
+    <button id="btnTetherOff" class="big">Tether MATI</button>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Media</h2>
+  <div class="row">
+    <button id="btnPlay" class="big">▶ Putar</button>
+    <button id="btnPause" class="big">⏸ Jeda</button>
+  </div>
+  <label>Volume <span id="volVal">50</span>
+    <input id="volume" type="range" min="0" max="100" value="50">
+  </label>
+</section>
+
+<section class="card">
+  <h2>Suara</h2>
+  <div id="voiceInfo" class="kv"></div>
+  <button id="btnPtt" class="big primary">🎙 Push-to-talk</button>
+</section>
+
+<section class="card">
+  <h2>Kesehatan</h2>
+  <div id="healthInfo" class="kv"></div>
+  <button id="btnStatus" class="big">Perbarui status</button>
+</section>
+
+<section class="card danger">
+  <h2>Sistem</h2>
+  <div class="row">
+    <button id="btnOta" class="big">Cek OTA</button>
+    <button id="btnReboot" class="big warn">Reboot</button>
+    <button id="btnShutdown" class="big warn">Matikan</button>
+  </div>
+  <p class="hint">Reboot/mati/OTA selalu minta konfirmasi dua langkah.</p>
+</section>
+
+<pre id="log" aria-live="polite"></pre>
+<script src="app.js"></script>
+<footer class="gepama-credit">GepaGemaOS<br>by deden</footer></body>
+</html>

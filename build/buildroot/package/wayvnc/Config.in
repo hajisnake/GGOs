@@ -1,0 +1,10 @@
+config BR2_PACKAGE_WAYVNC
+	bool "wayvnc"
+	depends on BR2_PACKAGE_WLROOTS
+	depends on BR2_PACKAGE_JANSSON
+	select BR2_PACKAGE_NEATVNC
+	help
+	  WayVNC VNC server for wlroots compositors (labwc desktop).
+	depends on BR2_PACKAGE_WAYLAND
+	depends on BR2_PACKAGE_LIBXKBCOMMON
+	depends on BR2_PACKAGE_PIXMAN

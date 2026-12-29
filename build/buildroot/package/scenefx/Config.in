@@ -1,0 +1,9 @@
+config BR2_PACKAGE_SCENEFX
+	bool "scenefx"
+	depends on BR2_PACKAGE_WLROOTS
+	help
+	  SceneFX effects library for wlroots (labwc dependency).
+	depends on BR2_PACKAGE_WAYLAND
+	depends on BR2_PACKAGE_PIXMAN
+	depends on BR2_PACKAGE_LIBDRM
+	depends on BR2_PACKAGE_MESA3D

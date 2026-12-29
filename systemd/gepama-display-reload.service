@@ -1,0 +1,6 @@
+[Unit]
+Description=GepaGemaOS HDMI hotplug display reload
+
+[Service]
+Type=oneshot
+ExecStart=/opt/gepama/gepama-display-reload.sh

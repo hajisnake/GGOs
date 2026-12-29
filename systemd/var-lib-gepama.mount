@@ -1,0 +1,13 @@
+[Unit]
+Description=GepaGemaOS state bind mount (/data/state -> /var/lib/gepama)
+After=data.mount
+Requires=data.mount
+
+[Mount]
+What=/data/state
+Where=/var/lib/gepama
+Type=none
+Options=bind
+
+[Install]
+WantedBy=local-fs.target

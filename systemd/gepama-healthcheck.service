@@ -1,0 +1,12 @@
+[Unit]
+Description=GepaGemaOS health gate (starts gepama-healthy.target)
+After=gepama-core.service
+Wants=gepama-core.service
+
+[Service]
+Type=oneshot
+ExecStart=/opt/gepama/gepama-healthy-check.sh
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

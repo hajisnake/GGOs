@@ -1,0 +1,4 @@
+config BR2_PACKAGE_AML
+	bool "aml"
+	help
+	  Async event loop library (neatvnc dependency).

@@ -1,0 +1,6 @@
+# Trial-boot config installed by OTA, used for one boot only via
+# reboot "0 tryboot". Same hardware settings as config.txt, but the
+# kernel command line points at the inactive slot being tested.
+# build-image.sh generates the real tryboot.txt from config.txt.
+include config.txt
+cmdline=cmdline_b.txt

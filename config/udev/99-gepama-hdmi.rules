@@ -1,0 +1,2 @@
+# GepaGemaOS HDMI hotplug — spec by Gemini, original for GepaGemaOS.
+SUBSYSTEM=="drm", ACTION=="change", ENV{HOTPLUG}=="1", TAG+="systemd", ENV{SYSTEMD_WANTS}+="gepama-display-reload.service"
